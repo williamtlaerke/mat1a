@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-zwtjF5/cwKxGt+6DaI5GjFodMiPaT4Y8pBA/pWqogCE=' 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-Ffq85bZYmLMrA/XtJen4kacprUwNbYdxEKd0SqhHqJQ=' 'sha256-ilBCjDCPDKpFJk92SXqpvKK81JpRHglpBQEUczNCXaw=' 'sha256-CNXAS1M2aA4YMn6kyR8a8Ebr80EV2UGY65zcxmzcg5g=' 'sha256-GmJsuCZ0C4Sz4qq15nRmtFBLKD9YLx+ybrCX7nROyFU=' blob:; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-zwtjF5/cwKxGt+6DaI5GjFodMiPaT4Y8pBA/pWqogCE=' 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-Ffq85bZYmLMrA/XtJen4kacprUwNbYdxEKd0SqhHqJQ=' 'sha256-ilBCjDCPDKpFJk92SXqpvKK81JpRHglpBQEUczNCXaw=' 'sha256-CNXAS1M2aA4YMn6kyR8a8Ebr80EV2UGY65zcxmzcg5g=' 'sha256-jVGqWgP0DR+bf5Kbf39EEwsyMiyrkUQdY5zKoQfKbIY=' blob:; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kubi Folkeskole</title>
@@ -1120,7 +1120,7 @@ table.tt tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--accent,#7c5cff)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--ok-ink:var(--ok); --bad-ink:var(--bad); --warn-ink:var(--warn)}}
 :root[data-theme="dark"]{--ok-ink:var(--ok); --bad-ink:var(--bad); --warn-ink:var(--warn)}
 /* hvid tekst ligger altid på den mørke ugefarve */
-/* 17/11: tilbage til de klare ugefarver (Williams ønske); en blød skygge holder den hvide tekst læselig */
+/* */
 .hero,.ubanner,.ehead,.lhero{background:linear-gradient(135deg, var(--u) 0%, color-mix(in srgb, var(--u) 72%, #ff9ad5) 100%); text-shadow:0 1px 2px rgba(0,0,0,.28)}
 .hero .b,.hero .b *{text-shadow:none}
 .b.u,.lfoot .b.u{background:linear-gradient(135deg, var(--u), color-mix(in srgb, var(--u) 75%, #ff9ad5)); box-shadow:0 4px 0 color-mix(in srgb, var(--u) 65%, #000); text-shadow:0 1px 2px rgba(0,0,0,.25)}
@@ -1703,11 +1703,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink)!important;box-sh
 @keyframes knudge{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.kfx{display:none}#lhint.nudge{animation:none}}
 
-/* =====================================================================
-   TEMA: Uni-palet (23/11, Williams ønske): samme farver som Kubi-appen til DTU 01001.
-   Betydningerne fra DESIGN.md §1 er uændrede: grøn = gå/rigtigt, rød = forkert,
-   gul = hjælp/belønning, blæk = valgt. Emnefarverne er uni-appens klare ugefarver.
-   ===================================================================== */
+/* */
 :root,:root[data-theme="light"]{
   --bg:#fbf8ff; --card:#ffffff; --sheet:#ffffff; --ink:#1d1b2e; --muted:#5c5a73; --muted2:#5c5a73; --faint:#6c6987;
   --line:#ece7f7; --line2:#ddd5f0;
@@ -11579,15 +11575,7 @@ const PYNT=(()=>{
   return{pynt,vis:mountViz}})();
 window.PYNT=PYNT;
 
-/* ===== LIV: appen reagerer på det, eleven gør (24/12-2026) =====
-   William: "der skulle ske noget visuelt, når man skiftede opgave, svarede rigtigt, trykkede et svar forkert osv."
-   Ét fælles lag for lektionerne, Øv det og repetitionen i alle emner. Looket er uændret; laget lægger kun bevægelse oven på.
-     valg      et tryk giver en bølge fra fingeren, og bogstavet på svaret popper
-     klar      Tjek-knappen vågner, når der er et svar
-     ret       en bølge fra svaret, små planeter og stjerner i emnets farve, og figurens dele løfter sig én efter én
-     forkert   svaret ryster, figuren svajer, og Kubi tumler ned (i lektionen gjorde han det i forvejen)
-     skift     det gamle kort glider op eller flyver væk, og det nye kommer ind del for del
-   Slået fra ved "reducer bevægelse" og i automatiske tests (navigator.webdriver), medmindre testen sætter window.__liv. */
+/* */
 const LIV=(()=>{
   const paa=()=>!kfxReduce()&&(!navigator.webdriver||window.__liv),BLOD='cubic-bezier(.22,.9,.3,1)',FJ='cubic-bezier(.3,1.5,.5,1)',KORT='#lcard,.gencard,.repcard';
   const an=(e,kf,o)=>{try{return e.animate(kf,Object.assign({duration:380,easing:BLOD,fill:'backwards'},o))}catch(x){}};
@@ -11644,14 +11632,7 @@ const LIV=(()=>{
   const api={skift,forkert,spring,op:0};return api})();
 window.LIV=LIV;
 
-/* ===== DAGENS TUR OG DE TRE RUNDER (24/12-2026) =====
-   William: "der er slet ikke nok emner/opgaver. man kan jo blive færdig med alle emnerne fra 1-3. klasse på en dag, selvom det burde tage 3 år."
-   Dagens tur  repetition (når der er noget at repetere), én ny lektion og 6 øveopgaver, 10-15 minutter. Til sidst går solen ned.
-               Man må gerne øve mere. Fra den tredje nye lektion på én dag foreslår Kubi at øve i stedet.
-   Runder      1 "Lær det" er lektionerne. 2 "Øvet" og 3 "Mester" er hver tre etaper à 8 opgaver på niveau 2 og 3. Én etape om dagen pr. emne;
-               Øvet åbner 3 dage efter, at øen er vågnet, og Mester 7 dage efter Øvet. Hver etape giver noget nyt på øen.
-   Tilstand    ST.tur = {d: dato, r: repetition klaret, l: nye lektioner, o: rigtige øveopgaver, s: rigtige i alt, f: solnedgang vist}
-               ST.rund[emne] = [klarede etaper 0-6, tidspunkt for den seneste] */
+/* */
 const TUR=(()=>{
   const OEV=6,ETAPE=8,paa=()=>!navigator.webdriver||!!window.__tur;
   const rec=()=>{const t=today();if(!ST.tur||ST.tur.d!==t)ST.tur={d:t,r:0,l:0,o:0,s:0,f:0};return ST.tur};
@@ -11809,9 +11790,7 @@ const REJSE=(()=>{
   return{til,vis,holm,vaagn,kort,vokser,sol,nat,ny:(p,foer)=>!foer&&!!ting(p)}})();
 window.REJSE=REJSE;
 
-/* ===== EMNELISTEN (24/12-2026) =====
-   William: browserens standardliste passede ikke til designet. Nu åbner knappen "Skift emne" et vindue med øerne, delt op efter klassetrin
-   (elevens eget trin først). <dialog> holder selv fokus inde og lukker på Escape; et tryk ved siden af lukker også. */
+/* */
 const EMNE=(()=>{
   const raekke=(n,nu)=>{const u=unit(n);if(!u)return'';const r=skReady(n),p=r?weekPct(n):0,o=r&&skOe(n),st=!r?'Kommer snart':n===nu?(p?`Det har I nu · ${p} %`:'Det har I nu'):o&&o.alle?'Færdig':p?`${p} % klaret`:'Ikke begyndt';
     return`<button type="button" class="ev${n===nu?' nu':''}${r?'':' snart'}" data-n="${n}" style="${uvars(n)}"${r?'':' disabled'}${n===nu?' aria-current="true"':''}><span class="ev-oe">${skVerden(n,u[2])}</span><span class="ev-t"><b>${esc(u[1])}</b><small>${st}</small>${r&&p?`<i class="ev-p"><i style="width:${p}%"></i></i>`:''}</span></button>`};
@@ -11823,13 +11802,10 @@ const EMNE=(()=>{
   return{aabn,knap}})();
 window.EMNE=EMNE;
 
-/* ===== 1.–3. klasse (emne 1–8, dec. 2026) =====
-   William 23/12: højst én kort sætning pr. opgave, og børnene svarer ved at trykke og flytte.
-   Et spørgsmål er stadig et almindeligt svarfelt (t:'in') med w = {k: ...}. Felterne er skjult, og en tegning (.skw) udfylder dem. Derfor virker
-   tjek, hints, XP, repetition og "Vis mig svaret" som i de andre emner. Tegningen følger også feltet den anden vej (taster og løsninger). */
+/* */
 const SKIC={slet:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 
-/* spørgsmålet i store bogstaver (oplæsningen blev fjernet 23/12: William syntes, telefonens stemme var horribel) */
+/* */
 function skStor(el){if(el)el.classList.add('sk-har')}
 function skLilleKort(c,card,p){const li=skLille(p.opg.week);L.classList.toggle('lille',li);L.classList.toggle('kl4',skKl4(p.opg.week));if(!li)return;
   skStor(card.querySelector(c.kind==='opgave'?':scope>.prose':c.q?'.qtext':'.prose'));}
@@ -11952,9 +11928,7 @@ new MutationObserver(L_=>L_.forEach(q=>q.addedNodes.forEach(n=>{if(n.nodeType===
 /* Øv det, repetition og begreber: højttaler ved spørgsmålet */
 function skLilleSide(n,el,tekst){document.body.classList.toggle('lille',skLille(n));document.body.classList.toggle('kl4',skKl4(n));if(skLille(n))skStor(el);}
 
-/* ===== Emne 3: Æblehaven (dec. 2026) =====
-   William 23/12: "alle visualiseringer og opgaver skal hænge sammen med historien". Kubi fortæller, og alt på skærmen kommer fra haven.
-   HV.<ting> tegner én ting i en kasse på 0..w × 0..h. Svarmåder: fyld, raek, del, pak og ja. Figurer: ting, traer, loese og scene. */
+/* */
 const HV=(()=>{
   const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,s=(d,c,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,g=(x,y,m,o,k='')=>`<g transform="translate(${x} ${y}) scale(${m})"${k}>${o}</g>`;
   const TX={

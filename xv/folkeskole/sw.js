@@ -1,6 +1,6 @@
 // Kubi Folkeskole uden net: åbn straks fra den gemte kopi, og hent en nyere version i baggrunden, når der er net.
 // build_pwa.py sætter versionen ind. Cachenavnet må ikke begynde med "mat1a-", for Mat1a rydder dem op på samme adresse.
-const CACHE='kubifs-33f56aa9b4';
+const CACHE='kubifs-2babfd6cf2';
 const FILES=['./','reg.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>{const g=ks.filter(k=>k.startsWith('kubifs-')&&k!==CACHE);
